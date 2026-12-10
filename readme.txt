@@ -16,6 +16,14 @@ Edit a published post or page and find **Changes** in the document settings. Sav
 
 Each post or page can have one pending version. Use **New concept** in the Posts or Pages list to start editing a concept, or **Edit concept** to reopen an existing one. Editors can also manage pending changes under **Changes** in the document settings.
 
+== Known limitations ==
+
+* WP-Cron applies updates when its event runs, which can be later than the selected time.
+* Each post or page has one pending version. Block content is compared as a single field.
+* ACF, Yoast, and other plugin-specific fields need an integration. Separate entities such as synced patterns use their own save workflow.
+* Times skipped or repeated during daylight-saving transitions are rejected.
+* If the scheduling user loses publishing access, the update returns to concept.
+
 == Installation ==
 
 1. Install and activate Scheduled Content Changes.
