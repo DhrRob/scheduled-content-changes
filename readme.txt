@@ -4,7 +4,7 @@ Tags: editorial workflow, scheduling, block editor, posts, pages
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.5
+Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -54,20 +54,5 @@ Deactivation returns scheduled updates to concept. Deleting the plugin through W
 
 == Changelog ==
 
-= 1.0.5 =
-* Adds a **New concept** action to published posts and pages with no pending version.
-
-= 1.0.4 =
-* Shows change actions directly in Post and Page settings and adds **Edit concept** to the Posts and Pages list tables.
-
-= 1.0.3 =
-* Uses SVG icons from the Gutenberg icon library for editor controls.
-
-= 1.0.2 =
-* Shows a notice with an edit shortcut when a post or page already has a saved concept.
-
-= 1.0.1 =
-* Moves change actions into a native editor toolbar panel and adds WordPress icons.
-
-= 1.0.0 =
-* Adds concepts and scheduled updates for published posts and pages.
+= 0.1.0 =
+* Initial pre-release with concepts and scheduled updates for published posts and pages.

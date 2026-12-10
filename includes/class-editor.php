@@ -12,14 +12,14 @@ use WP_Post;
 /**
  * Registers the editor integration with WordPress.
  *
- * @since 1.0.0
+ * @since 0.1.0
  */
 final class Editor {
 
 	/**
 	 * Enqueues the script only in block editor screens that edit posts or pages.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 */
 	public static function enqueue(): void {
 		$screen = get_current_screen();
@@ -37,7 +37,7 @@ final class Editor {
 			'scheduled-content-changes',
 			plugins_url( 'assets/editor.js', $plugin ),
 			array( 'wp-api-fetch', 'wp-components', 'wp-core-data', 'wp-data', 'wp-date', 'wp-editor', 'wp-element', 'wp-hooks', 'wp-i18n', 'wp-notices', 'wp-plugins' ),
-			'1.0.5',
+			'0.1.0',
 			true
 		);
 
@@ -64,7 +64,7 @@ final class Editor {
 	/**
 	 * Adds an action to create or open a concept from the Posts or Pages list.
 	 *
-	 * @since 1.0.4
+	 * @since 0.1.0
 	 *
 	 * @param string[] $actions Existing row action links.
 	 * @param WP_Post  $post    Item in the list table.
@@ -112,7 +112,7 @@ final class Editor {
 	/**
 	 * Prints the bundled Gutenberg SVG symbols in the editor document.
 	 *
-	 * @since 1.0.3
+	 * @since 0.1.0
 	 */
 	public static function print_icons(): void {
 		require dirname( __DIR__ ) . '/assets/editor-icons.svg';

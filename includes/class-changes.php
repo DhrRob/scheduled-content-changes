@@ -17,14 +17,14 @@ use WP_REST_Request;
 /**
  * Manages one pending version of a published post or page.
  *
- * @since 1.0.0
+ * @since 0.1.0
  */
 final class Changes {
 
 	/**
 	 * Protected post metadata key.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 * @var string
 	 */
 	public const META = '_scheduled_content_changes';
@@ -32,7 +32,7 @@ final class Changes {
 	/**
 	 * Single-event cron hook.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 * @var string
 	 */
 	public const HOOK = 'scheduled_content_changes_apply';
@@ -40,7 +40,7 @@ final class Changes {
 	/**
 	 * Locks held by this request, indexed by database lock name.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 * @var array
 	 */
 	private static array $locks = array();
@@ -48,7 +48,7 @@ final class Changes {
 	/**
 	 * Gets the pending version for a post.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param int $post_id Post ID.
 	 * @return array|null Pending version, if one exists.
@@ -61,7 +61,7 @@ final class Changes {
 	/**
 	 * Serializes changes for one post across web and cron requests.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param int      $post_id  Post ID.
 	 * @param callable $callback Operation performed while holding the lock.
@@ -100,7 +100,7 @@ final class Changes {
 	/**
 	 * Finds fields changed independently on the live post.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param array $pending Pending version.
 	 * @param array $live    Live field values.
@@ -121,7 +121,7 @@ final class Changes {
 	/**
 	 * Updates a pending version from the editor.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param int             $post_id Post ID.
 	 * @param WP_REST_Request $request Editor request.
@@ -188,7 +188,7 @@ final class Changes {
 	/**
 	 * Prepares a patch against the live values the editor last saw.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_Post         $post     Post being edited.
 	 * @param WP_REST_Request $request  Editor request.
@@ -239,7 +239,7 @@ final class Changes {
 	/**
 	 * Converts an unambiguous future wall time into a Unix timestamp.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param string $wall_time Local date and time in YYYY-MM-DDTHH:MM format.
 	 * @return int|WP_Error UTC timestamp or an error.
@@ -283,7 +283,7 @@ final class Changes {
 	/**
 	 * Stores a pending version and replaces its previous cron event.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param int        $post_id  Post ID.
 	 * @param array      $pending  New pending version.
@@ -317,7 +317,7 @@ final class Changes {
 	/**
 	 * Returns a scheduled version to concept.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param int    $post_id Post ID.
 	 * @param array  $pending Pending version.
@@ -336,7 +336,7 @@ final class Changes {
 	/**
 	 * Removes a pending version and clears any scheduled event.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param int   $post_id Post ID.
 	 * @param array $pending Pending version.
@@ -355,7 +355,7 @@ final class Changes {
 	/**
 	 * Runs a due cron event under the scheduling user's permissions.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param int    $post_id Post ID.
 	 * @param string $version Pending version token expected by this event.
@@ -399,7 +399,7 @@ final class Changes {
 	/**
 	 * Applies a pending version if its changed fields still match their bases.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_Post $post    Post being updated.
 	 * @param array   $pending Pending version.
@@ -442,7 +442,7 @@ final class Changes {
 	/**
 	 * Writes core post, taxonomy, and meta changes as one transaction.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_Post         $post    Post being updated.
 	 * @param WP_REST_Request $request Prepared native REST request.
@@ -505,7 +505,7 @@ final class Changes {
 	/**
 	 * Cancels automatic publishing when a post leaves the published state.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param string  $new_status New post status.
 	 * @param string  $old_status Previous post status.
@@ -528,7 +528,7 @@ final class Changes {
 	/**
 	 * Clears the scheduled event for a permanently deleted post.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param int $post_id Post ID.
 	 */
@@ -542,7 +542,7 @@ final class Changes {
 	/**
 	 * Pauses pending jobs when the plugin is deactivated.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param bool $network_wide Whether the plugin is deactivated across the network.
 	 */
@@ -566,7 +566,7 @@ final class Changes {
 	/**
 	 * Returns scheduled updates to concept on the current site.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 */
 	private static function pause_site(): void {
 		$post_ids = get_posts(
@@ -597,7 +597,7 @@ final class Changes {
 	/**
 	 * Builds an error for a failed metadata write.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @return WP_Error Storage error.
 	 */

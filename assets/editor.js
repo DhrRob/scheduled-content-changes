@@ -50,7 +50,7 @@
 	/**
 	 * Creates a decorative icon from the bundled Gutenberg SVG symbols.
 	 *
-	 * @since 1.0.3
+	 * @since 0.1.0
 	 *
 	 * @param {string} name Gutenberg icon slug.
 	 * @return {Element} Icon for a WordPress editor control.
@@ -66,7 +66,7 @@
 	/**
 	 * Reads a property from a nested editor or REST record.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param {Object} record Record to read.
 	 * @param {string} path   Dot-separated property path.
@@ -79,7 +79,7 @@
 	/**
 	 * Applies field values to a copy of the core REST record.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param {Object} record Core REST record.
 	 * @param {Object} fields Supported field definitions.
@@ -107,7 +107,7 @@
 	/**
 	 * Compares a pair of supported field values.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param {string} key    Field path.
 	 * @param {*}      first  First value.
@@ -129,7 +129,7 @@
 	/**
 	 * Checks whether a core entity contains edits outside the supported field paths.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param {Object} edits  Current edits.
 	 * @param {Object} saved  Current editor record.
@@ -165,7 +165,7 @@
 	/**
 	 * Collects a patch from the current editor, including reopened concept fields.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param {Object} registry WordPress data registry.
 	 * @param {Object} state    Latest server response.
@@ -226,7 +226,7 @@
 	/**
 	 * Builds a short description of a paused operation.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param {string} issue Server issue code.
 	 * @return {string} Translated description.
@@ -261,7 +261,7 @@
 	/**
 	 * Shows the date and time controls in a core modal.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param {Object}   props          Component properties.
 	 * @param {boolean}  props.busy     Whether a request is running.
@@ -349,7 +349,7 @@
 	/**
 	 * Renders the pending changes workflow for the current published item.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param {Object} props      Component properties.
 	 * @param {number} props.id   Post ID.
@@ -1085,7 +1085,7 @@
 	/**
 	 * Mounts the controls only when the editor is editing an eligible post.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @return {Element|null} Pending changes controls for the current item.
 	 */

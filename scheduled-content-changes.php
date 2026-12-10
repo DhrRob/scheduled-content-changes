@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Scheduled Content Changes
  * Description: Save concepts and schedule updates to published posts and pages from the block editor.
- * Version: 1.0.5
+ * Version: 0.1.0
  * Requires at least: 7.2
  * Requires PHP: 8.3
  * Author: Rob Migchels

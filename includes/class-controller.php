@@ -16,14 +16,14 @@ use WP_REST_Server;
 /**
  * Connects the block editor to pending changes.
  *
- * @since 1.0.0
+ * @since 0.1.0
  */
 final class Controller {
 
 	/**
 	 * Registers the pending changes resource.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 */
 	public static function register(): void {
 		register_rest_route(
@@ -84,7 +84,7 @@ final class Controller {
 	/**
 	 * Verifies access to an item on the pending changes route.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_REST_Request $request Incoming REST request.
 	 * @return true|WP_Error Whether access was granted.
@@ -97,7 +97,7 @@ final class Controller {
 	/**
 	 * Finds a published post or page that the current user can edit in the block editor.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param int $post_id Post ID.
 	 * @return WP_Post|WP_Error Editable post or an error.
@@ -123,7 +123,7 @@ final class Controller {
 	/**
 	 * Checks whether the current user may publish changes.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_Post $post Post being edited.
 	 * @return bool Whether publication is allowed.
@@ -136,7 +136,7 @@ final class Controller {
 	/**
 	 * Returns pending changes and the values currently on the live post.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_REST_Request $request Incoming REST request.
 	 * @return WP_REST_Response|WP_Error Editor state or an error.
@@ -187,7 +187,7 @@ final class Controller {
 	/**
 	 * Handles an editor action and returns the resulting state.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_REST_Request $request Incoming REST request.
 	 * @return WP_REST_Response|WP_Error Editor state or an error.
@@ -206,7 +206,7 @@ final class Controller {
 	/**
 	 * Coordinates normal REST saves with scheduled updates for the same post.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param mixed           $result  Existing dispatch override, if provided.
 	 * @param WP_REST_Request $request Incoming REST request.

@@ -15,14 +15,14 @@ use WP_REST_Request;
 /**
  * Reads, validates, and maps the editor fields supported by a pending change.
  *
- * @since 1.0.0
+ * @since 0.1.0
  */
 final class Fields {
 
 	/**
 	 * Gets the editable field definitions for a post.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_Post $post Post being edited.
 	 * @return array Field definitions keyed by their editor attribute paths.
@@ -86,7 +86,7 @@ final class Fields {
 		 * Field keys are dot-separated paths in the editor and core REST update request.
 		 * Extensions should register their writable REST field before adding it here.
 		 *
-		 * @since 1.0.0
+		 * @since 0.1.0
 		 *
 		 * @param array $fields Field definitions keyed by field path. Each definition supports:
 		 *                      - label (string) Translated label shown in the editor.
@@ -118,7 +118,7 @@ final class Fields {
 	/**
 	 * Gets the live values through the normal edit-context REST response.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_Post $post   Post being edited.
 	 * @param array   $fields Field definitions.
@@ -152,7 +152,7 @@ final class Fields {
 	/**
 	 * Makes a field value suitable for comparing live and pending versions.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param string $key   Field path.
 	 * @param mixed  $value Field value.
@@ -172,7 +172,7 @@ final class Fields {
 	/**
 	 * Validates requested changes and builds the native REST update request.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_Post $post    Post being edited.
 	 * @param array   $changes Requested field values.
@@ -248,7 +248,7 @@ final class Fields {
 	/**
 	 * Normalizes values and checks references that could change before a job runs.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_Post $post  Post being edited.
 	 * @param string  $key   Field path.
@@ -306,7 +306,7 @@ final class Fields {
 	/**
 	 * Gets the core REST controller for a post.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param WP_Post $post Post being edited.
 	 * @return WP_REST_Posts_Controller Post type REST controller.
@@ -318,7 +318,7 @@ final class Fields {
 	/**
 	 * Builds a field validation error.
 	 *
-	 * @since 1.0.0
+	 * @since 0.1.0
 	 *
 	 * @param string $key Field path.
 	 * @return WP_Error Field validation error.

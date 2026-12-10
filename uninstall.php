@@ -16,7 +16,7 @@ require_once __DIR__ . '/includes/class-changes.php';
 /**
  * Removes the plugin's data on the current site.
  *
- * @since 1.0.0
+ * @since 0.1.0
  */
 function uninstall_site(): void {
 	wp_unschedule_hook( Changes::HOOK );
