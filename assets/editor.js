@@ -31,6 +31,7 @@
 	const {
 		createElement: el,
 		Fragment,
+		createPortal,
 		useCallback,
 		useEffect,
 		useRef,
@@ -358,6 +359,21 @@
 	 */
 	function ChangesControls({ id, type }) {
 		const registry = data.useRegistry();
+		const [toolbarTarget, setToolbarTarget] = useState(null);
+		useEffect(() => {
+			const container = document.createElement('span');
+			const place = () => {
+				const button = document.querySelector('.editor-header__settings .editor-post-publish-button');
+				if (button && button.previousElementSibling !== container) {
+					button.parentNode.insertBefore(container, button);
+				}
+				setToolbarTarget(button ? container : null);
+			};
+			place();
+			const observer = new MutationObserver(place);
+			observer.observe(document.body, { childList: true, subtree: true });
+			return () => { observer.disconnect(); container.remove(); };
+		}, []);
 		const [state, setState] = useState(null);
 		const [working, setWorking] = useState(null);
 		const [busy, setBusy] = useState(false);
@@ -810,6 +826,11 @@
 		return el(
 			Fragment,
 			null,
+			saveConcept && toolbarTarget && createPortal(
+				el(Button, { variant: 'secondary', size: 'compact', disabled: cannotStage || !dirty, onClick: () => submit('concept') },
+					working && !scheduled ? __('Save concept', 'scheduled-content-changes') : actions.concept),
+				toolbarTarget
+			),
 			el(
 				editor.PluginPostStatusInfo,
 				{ className: 'scheduled-content-changes-settings' },
@@ -915,14 +936,14 @@
 											'scheduled-content-changes'
 										)
 							),
-						saveConcept &&
+						saveConcept && !toolbarTarget &&
 							el(
 								Button,
 								{
 									variant: 'secondary',
 									size: 'compact',
 									icon: editorIcon('file'),
-									disabled: cannotStage,
+									disabled: cannotStage || !dirty,
 									onClick: () => submit('concept'),
 								},
 								working && !scheduled
