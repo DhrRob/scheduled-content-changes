@@ -22,6 +22,7 @@
 		Button,
 		CheckboxControl,
 		DatePicker,
+		DropdownMenu,
 		Flex,
 		Modal,
 		Notice,
@@ -710,6 +711,8 @@
 			}
 		}
 
+		const returnToLiveRef = useRef(returnToLive);
+		returnToLiveRef.current = returnToLive;
 		const blocked = busy || saving || locked;
 		const viewPending = pending && !working;
 		const needsReview = working && pending?.conflicts?.length > 0;
@@ -728,7 +731,9 @@
 		};
 		const title = __('Changes', 'scheduled-content-changes');
 		const scheduled = Boolean(pending?.scheduledAt);
-		const status = scheduled
+		const status = working && dirty
+			? __('Unsaved changes', 'scheduled-content-changes')
+			: scheduled
 			? sprintf(
 					/* translators: %s: The scheduled update date and time. */
 					__('Scheduled for %s', 'scheduled-content-changes'),
@@ -762,7 +767,14 @@
 								'You’re editing pending changes.',
 								'scheduled-content-changes'
 							),
-					options
+					{
+						...options,
+						actions: [{
+							label: __('Return to live editor', 'scheduled-content-changes'),
+							onClick: () => returnToLiveRef.current(),
+							disabled: cannotOpen,
+						}],
+					}
 				);
 			} else if (hasConcept) {
 				noticeStore.createInfoNotice(
@@ -793,6 +805,7 @@
 				noticeStore.removeNotice(lock);
 			}
 		}, [
+			cannotOpen,
 			conceptActionDisabled,
 			creatingConcept,
 			editingPending,
@@ -826,10 +839,20 @@
 		return el(
 			Fragment,
 			null,
-			saveConcept && toolbarTarget && createPortal(
-				el(Button, { variant: 'secondary', size: 'compact', disabled: cannotStage || !dirty, onClick: () => submit('concept') },
-					working && !scheduled ? __('Save concept', 'scheduled-content-changes') : actions.concept),
-				toolbarTarget
+			toolbarTarget && state && createPortal(
+				el('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '8px' } },
+					el(DropdownMenu, {
+						icon: editorIcon('file'),
+						label: __('Changes actions', 'scheduled-content-changes'),
+						controls: [
+							...(state.canPublish && (!viewPending || !pending.conflicts.length) ? [{ title: scheduleTitle, onClick: () => openDialog('schedule'), isDisabled: viewPending ? cannotOpen : cannotStage }] : []),
+							...(working && state.canPublish ? [{ title: actions.publish, onClick: () => openDialog('publish'), isDisabled: cannotStage }] : []),
+							...(pending ? [{ title: actions.discard, onClick: () => openDialog('discard'), isDisabled: blocked || (viewPending && dirty) }] : []),
+						],
+				}),
+					saveConcept && el(Button, { variant: 'secondary', size: 'compact', disabled: cannotStage || !dirty, onClick: () => submit('concept') },
+						working && !scheduled ? __('Save concept', 'scheduled-content-changes') : actions.concept)
+				), toolbarTarget
 			),
 			el(
 				editor.PluginPostStatusInfo,
@@ -953,7 +976,7 @@
 										)
 									: actions.concept
 							),
-						state?.canPublish &&
+						!toolbarTarget && state?.canPublish &&
 							(!viewPending || !pending.conflicts.length) &&
 							el(
 								Button,
@@ -968,14 +991,13 @@
 								},
 								scheduleTitle
 							),
-						working &&
+						!toolbarTarget && working &&
 							state.canPublish &&
 							el(
 								Button,
 								{
 									variant: 'tertiary',
 									size: 'compact',
-									icon: editorIcon('check'),
 									disabled: cannotStage,
 									onClick: () => openDialog('publish'),
 								},
@@ -999,29 +1021,13 @@
 									},
 									actions.unschedule
 								),
-							working &&
+							!toolbarTarget && pending &&
 								el(
 									Button,
 									{
 										variant: 'tertiary',
 										size: 'compact',
-										icon: editorIcon('external'),
-										disabled: cannotOpen,
-										onClick: returnToLive,
-									},
-									__(
-										'Return to live editor',
-										'scheduled-content-changes'
-									)
-								),
-							pending &&
-								el(
-									Button,
-									{
-										variant: 'tertiary',
-										size: 'compact',
-										icon: editorIcon('trash'),
-										isDestructive: true,
+											isDestructive: true,
 										disabled:
 											blocked || (viewPending && dirty),
 										onClick: () => openDialog('discard'),
@@ -1071,7 +1077,7 @@
 										'scheduled-content-changes'
 									)
 								: __(
-										'The pending version and its schedule will be removed.',
+										'The pending version and its schedule will be removed. The live page or post will remain unchanged.',
 										'scheduled-content-changes'
 									)
 						),
