@@ -1054,7 +1054,7 @@
 				el(
 					Modal,
 					{
-						title: actions[dialog],
+						title: dialog === 'discard' ? __('Discard pending changes?', 'scheduled-content-changes') : actions[dialog],
 						onRequestClose: busy ? undefined : closeDialog,
 						isDismissible: !busy,
 						shouldCloseOnClickOutside: false,
@@ -1076,11 +1076,13 @@
 										'These changes will go live immediately.',
 										'scheduled-content-changes'
 									)
-								: __(
-										'The pending version and its schedule will be removed. The live page or post will remain unchanged.',
-										'scheduled-content-changes'
-									)
+							: scheduled
+									? __('The pending changes and their schedule will be removed. Your live content will stay as it is.', 'scheduled-content-changes')
+									: __('The pending changes will be removed. Your live content will stay as it is.', 'scheduled-content-changes')
 						),
+						el(
+							Flex,
+							{ justify: 'flex-end', gap: 2, wrap: true },
 						el(
 							Button,
 							{
@@ -1103,6 +1105,7 @@
 								onClick: () => submit(dialog),
 							},
 							actions[dialog]
+						)
 						)
 					)
 				)
